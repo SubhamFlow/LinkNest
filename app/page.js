@@ -1,65 +1,80 @@
+"use client";
 import Image from "next/image";
+import { useState } from "react";
+import { useRouter } from "next/navigation";
 
 export default function Home() {
+  const [text, setText] = useState("");
+  const router = useRouter();
+
+  const createTree = () => {
+    router.push(`/generate?handle=${text}`);
+  };
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.js file.
+    <div>
+     <section className="relative bg-[#d2e823] min-h-screen grid grid-cols-1 lg:grid-cols-2 px-6 lg:px-0 pt-28 lg:pt-36">
+    
+    
+    {/* google translate */}
+      <div className="absolute top-1 sm:top-28 right-4 sm:right-6 z-30">
+    <div
+      id="google_translate_element"
+      className="bg-white/80 backdrop-blur-md shadow-md rounded-full px-4 py-2 text-sm border border-gray-200"
+    ></div>
+  </div>
+
+
+
+        <div className="flex justify-center flex-col lg:ml-[8vw] gap-5 py-16">
+          <h1 className="text-[#254f1a] font-bold text-4xl sm:text-5xl md:text-6xl lg:text-8xl leading-tight">
+            A link in bio built for you.
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+
+       <p className="text-[#254f1a] text-base sm:text-lg md:text-xl">
+            Join 70M+ people using Linktree for their link in bio. One link to
+            help you share everything you create, curate and sell from your
+            Instagram, TikTok, Twitter, YouTube and other social media profiles.
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+
+          <div className="flex flex-col sm:flex-row gap-4 my-3 w-full sm:w-auto">
+            <input
+              value={text}
+              onChange={(e) => setText(e.target.value)}
+              type="text"
+              className="bg-white px-6 py-3 rounded-md focus:outline-none w-full sm:w-auto"
+              placeholder="Enter your handle"
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+
+            <button
+              onClick={createTree}
+              className="bg-[#254f1a] py-3 px-8 rounded-full text-white font-semibold w-full sm:w-auto"
+            >
+              Get Started free
+            </button>
+          </div>
+        </div>  
+        <div className="flex items-center justify-center flex-col lg:mr-[8vw] pb-16 lg:pb-0">
+          <video
+            autoPlay
+            playsInline
+            loop
+            muted
+            className="w-full max-w-md lg:max-w-full rounded-xl"
+            poster="https://cdn.prod.website-files.com/666255f7f2126f4e8cec6f8f/692eb9b488731835c528bb18_capture_1764669836574.webp"
           >
-            Documentation
-          </a>
+      <source
+            src="https://assets.production.linktr.ee/static/curate/customise_your_linktree.webm"
+              type="video/webm"
+            />
+            <source src="https://assets.production.linktr.ee/static/curate/customise_your_linktree.mp4" />
+          </video>
         </div>
-      </main>
+      </section>
+
+      <section className="bg-[#2665d6] min-h-screen">
+        <div></div>
+      </section>
     </div>
   );
 }
