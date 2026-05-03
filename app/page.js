@@ -16,7 +16,7 @@ export default function Home() {
      <section className="relative bg-[#d2e823] min-h-screen grid grid-cols-1 lg:grid-cols-2 px-6 lg:px-0 pt-28 lg:pt-36">
     
     
-    {/* google translate */}
+    {/* google translate for the page */}
       <div className="absolute top-1 sm:top-28 right-4 sm:right-6 z-30">
     <div
       id="google_translate_element"
